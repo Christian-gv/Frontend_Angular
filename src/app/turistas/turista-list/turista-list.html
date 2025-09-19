@@ -1,0 +1,43 @@
+<div class="container mt-5">
+  <h2>Lista de Turistas</h2>
+  <hr>
+  <button class="btn btn-primary mb-3" routerLink="/turistas/crear">
+    <i class="fas fa-plus"></i> Crear Nuevo Turista
+  </button>
+
+  <div *ngIf="turistas.length > 0; else noTuristas">
+    <table class="table table-striped table-bordered">
+      <thead class="thead-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre Completo</th>
+          <th>Email</th>
+          <th>Teléfono</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let turista of turistas">
+          <td>{{ turista.turistaId }}</td>
+          <td>{{ turista.nombre }} {{ turista.apellido }}</td>
+          <td>{{ turista.email }}</td>
+          <td>{{ turista.telefono }}</td>
+          <td>
+            <button class="btn btn-warning btn-sm me-2" (click)="editTurista(turista.turistaId!)">
+              <i class="fas fa-edit"></i> Editar
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="deleteTurista(turista.turistaId!)">
+              <i class="fas fa-trash-alt"></i> Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noTuristas>
+    <div class="alert alert-info">
+      No hay turistas registrados.
+    </div>
+  </ng-template>
+</div>
